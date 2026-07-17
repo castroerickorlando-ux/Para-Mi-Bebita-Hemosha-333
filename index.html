@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Para Mi Bebita <3</title>
+    
+    <!-- Import Google Fonts para las tipografías -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- Vinculación al archivo CSS externo -->
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+    <!-- PANE 1: LOGIN PIN -->
+    <div id="login-screen">
+        <div class="login-container">
+            <div class="login-title">Ingresa nuestra fecha especial 🔑</div>
+            <div class="pin-display" id="pinDisplay"></div>
+            <div class="keypad">
+                <button class="key" onclick="press(1)">1</button>
+                <button class="key" onclick="press(2)">2</button>
+                <button class="key" onclick="press(3)">3</button>
+                <button class="key" onclick="press(4)">4</button>
+                <button class="key" onclick="press(5)">5</button>
+                <button class="key" onclick="press(6)">6</button>
+                <button class="key" onclick="press(7)">7</button>
+                <button class="key" onclick="press(8)">8</button>
+                <button class="key" onclick="press(9)">9</button>
+                <button class="key clear" onclick="clearPin()">C</button>
+                <button class="key" onclick="press(0)">0</button>
+                <button class="key clear" onclick="deleteLast()">⌫</button>
+                <button class="key enter" onclick="checkPin()">Enter</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PANE 2: MAIN CONTENT SCREEN -->
+    <div id="main-screen">
+        <!-- Animated Background Effects -->
+        <div class="stars-container" id="starsContainer"></div>
+        
+        <div class="content-wrapper">
+            <!-- Foto de ella -->
+            <img src="ella.jpg" alt="Mi Bebita" class="her-photo" onerror="this.src='https://placehold.co/400x400/ffccd5/d81b60?text=Tu+Foto+Aquí'">
+            
+            <div class="photo-caption">Mi Bebita Hemoshaaa &lt;333</div>
+            
+            <div class="love-letter">
+                <!-- ============================================ -->
+                <!-- TU CARTA AQUÍ DENTRO DE LAS ETIQUETAS <p>   -->
+                <!-- ============================================ -->
+                <p>
+                    "Mi Wendy Hemosha…
+
+Shoy yo, tu esposhito que te adora con toooooooda shu almaaa ;333
+
+Quiero hacerte llegar este detallito que estoy haciendo deshde el juevesh pasado, no esh muto pero lo hago con tooooooodo mi corazoncito, quiero que sepash que tu niño te adora con toodooooo shu ser, con el corazon pero mas que con el corazon, con el alma, porque el corazon en un momento se apagara, pero el alma es eterna, y esa ese es el amor que siento por ti, sinceramente mi amor no es definido por el poco tiempo que llevamosh incluso hablando, el amor se define por todo lo que me hacesh sentir mi niña hemosha, el respeto, tu cariño, las risas juntitosh y mas que eso la conexión y la forma de expresarnosh, quiero que sepash que esta bella historia apenash esta comenzando y dare todito de mi para que de verdad podamosh ser felicesh por siempre mi amoshitooo, quiero que cuando haga frio, yo ser tu cobija, cuando llueva, yo ser tu paraguas, cuando haya un caos, yo ser tu refugio, si peleash, yo ser tu espada, si no te sientesh segura, yo ser tu escudo, eresh mi todo amoshito y no solamente lo quiero demostrar con palabrash, quiero demostrarlo con acciones mi bebita hemosha, eshpero te guste mi detallito, TE AMOOO MUTISIMOOOOOOO MI BEBITA TIQUITITA HEMOSHAAAAA <333"
+                </p>
+                <!-- ============================================ -->
+            </div>
+            
+            <div class="audio-fallback">Att: Erick, Raiden, Tu Niño, Tu Esposhito <333 </div>
+        </div>
+    </div>
+
+    <!-- CUSTOM NOTIFICATION POPUPS -->
+    <div class="custom-popup" id="popupAlert">
+        <p id="popupMessage"></p>
+        <button id="popupButton" onclick="closePopup()">OK</button>
+    </div>
+
+    <!-- BACKGROUND MUSIC -->
+    <audio id="bgMusic" src="musica.mp3" loop preload="auto"></audio>
+
+    <script>
+        let currentPin = "";
+        const correctPin = "0607";
+        const pinDisplay = document.getElementById('pinDisplay');
+        const loginScreen = document.getElementById('login-screen');
+        const mainScreen = document.getElementById('main-screen');
+        const popup = document.getElementById('popupAlert');
+        const popupMsg = document.getElementById('popupMessage');
+        let isCorrect = false;
+
+        function press(num) {
+            if (currentPin.length < 4) {
+                currentPin += num;
+                updateDisplay();
+            }
+        }
+
+        function clearPin() {
+            currentPin = "";
+            updateDisplay();
+        }
+
+        function deleteLast() {
+            currentPin = currentPin.slice(0, -1);
+            updateDisplay();
+        }
+
+        function updateDisplay() {
+            pinDisplay.textContent = "•".repeat(currentPin.length);
+        }
+
+        function showPopup(message, success) {
+            popupMsg.textContent = message;
+            if(success) {
+                popupMsg.style.color = "#2e7d32";
+                isCorrect = true;
+            } else {
+                popupMsg.style.color = "#c62828";
+                isCorrect = false;
+            }
+            popup.classList.add('show');
+        }
+
+        function closePopup() {
+            popup.classList.remove('show');
+            if (isCorrect) {
+                loginScreen.style.opacity = "0";
+                loginScreen.style.visibility = "hidden";
+                mainScreen.style.opacity = "1";
+                mainScreen.style.visibility = "visible";
+                document.body.style.overflow = "auto";
+                
+                generateStars();
+                generateShootingStars();
+                playAudio();
+            } else {
+                clearPin();
+            }
+        }
+
+        function checkPin() {
+            if (currentPin === correctPin) {
+                showPopup("Yayyyyy<333", true);
+            } else {
+                showPopup("Auch ;c", false);
+            }
+        }
+
+        function playAudio() {
+            const audio = document.getElementById('bgMusic');
+            let playPromise = audio.play();
+            
+            if (playPromise !== undefined) {
+                playPromise.catch(error => {
+                    console.log("Autoplay bloqueado. Esperando toque de usuario.");
+                    document.addEventListener('touchstart', function initAudio() {
+                        audio.play();
+                        document.removeEventListener('touchstart', initAudio);
+                    }, false);
+                });
+            }
+        }
+
+        function generateStars() {
+            const container = document.getElementById('starsContainer');
+            const totalStars = 60;
+            for(let i=0; i<totalStars; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                star.style.width = Math.random() * 3 + 1 + 'px';
+                star.style.height = star.style.width;
+                star.style.left = Math.random() * 100 + 'vw';
+                star.style.top = Math.random() * 100 + 'vh';
+                star.style.animationDelay = Math.random() * 2 + 's';
+                container.appendChild(star);
+            }
+        }
+
+        function generateShootingStars() {
+            const container = document.getElementById('starsContainer');
+            setInterval(() => {
+                const star = document.createElement('div');
+                star.classList.add('shooting-star');
+                star.style.left = Math.random() * 80 + 'vw';
+                star.style.top = Math.random() * 40 + 'vh';
+                star.style.animationDuration = Math.random() * 1500 + 2000 + 'ms';
+                container.appendChild(star);
+                
+                setTimeout(() => {
+                    star.remove();
+                }, 3500);
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
